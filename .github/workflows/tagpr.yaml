@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v4
       - id: tagpr
-        uses: Songmu/tagpr@9d0f650553240dab1fa907eca27e3fd5b586e538 # v1
+        uses: Songmu/tagpr@047aec4b6c0ce166f52958b5a97f5a3d927fd65b # v1
       - name: Checkout released
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v4
         if: ${{ steps.tagpr.outputs.tag != '' }}
