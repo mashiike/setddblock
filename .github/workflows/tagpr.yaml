@@ -24,7 +24,7 @@ jobs:
         with:
             go-version-file: go.mod
       - name: Run Go Releaser
-        uses: goreleaser/goreleaser-action@ec59f474b9834571250b370d4735c50f8e2d1e29 # v5
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v5
         if: ${{ steps.tagpr.outputs.tag != '' }}
         with:
           version: latest
