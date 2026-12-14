@@ -33,6 +33,9 @@ Tasks are defined in `Taskfile.yml` ([go-task](https://taskfile.dev)). Install w
 Tests that talk to DynamoDB (`locker_test.go`, `ttl_grace_test.go`) call `checkDDBLocalEndpoint`, which
 **skips** the test when `DYNAMODB_LOCAL_ENDPOINT` is not set. `go test ./...` then passes without testing the
 lock itself. CI sets the variable and runs DynamoDB Local as a service, so these tests do run there.
+A second workflow (`.github/workflows/aws-emulator.yaml`) runs the same tests against
+[AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html), which serves HTTPS with
+its own certificate and accepts only the credentials it generates at startup (see that workflow for the variables).
 Locally, use `task ddb:up` then `task test:integration`; `task test` prints a note when they are skipped.
 If port 8000 is already in use, run DynamoDB Local on another port and pass it, e.g.
 `DYNAMODB_LOCAL_ENDPOINT=http://localhost:18000 task test:integration`.
